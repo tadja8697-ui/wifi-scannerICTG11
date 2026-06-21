@@ -1,6 +1,23 @@
-pluginManagement { includeBuild("../node_modules/@react-native/gradle-plugin") }
-plugins { id("com.facebook.react.settings") }
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    includeBuild('/home/ada/wifi-scannerICTG11/node_modules/@react-native/gradle-plugin')
+    
+    // 🛠️ AJOUT : On dit à Gradle d'associer l'ID du plugin au build inclus ci-dessus
+    plugins {
+        id "com.facebook.react"
+    }
+}
+
+plugins {
+    id("com.facebook.react.settings")
+}
+
 extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
 rootProject.name = 'wifiscannerg11.example'
 include ':app'
-includeBuild('../node_modules/@react-native/gradle-plugin')
+include ':wifi-scannerg11'
+project(':wifi-scannerg11').projectDir = new File(rootDir, '../../android')

@@ -1,6 +1,5 @@
 buildscript {
   ext.WifiScannerg11 = [
-    kotlinVersion: "2.0.21",
     minSdkVersion: 24,
     compileSdkVersion: 36
   ]
@@ -9,7 +8,6 @@ buildscript {
     if (rootProject.ext.has(prop)) {
       return rootProject.ext.get(prop)
     }
-
     return WifiScannerg11[prop]
   }
 
@@ -19,25 +17,32 @@ buildscript {
   }
 
   dependencies {
-    classpath "com.android.tools.build:gradle:8.7.2"
-    // noinspection DifferentKotlinGradleVersion
-    classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${getExtOrDefault('kotlinVersion')}"
+    classpath "com.android.tools.build:gradle:8.12.0"
   }
 }
 
+plugins {
+    id "com.android.library"
+    id "org.jetbrains.kotlin.android"
+}
 
-apply plugin: "com.android.library"
-apply plugin: "kotlin-android"
-
-apply plugin: "com.facebook.react"
+// 🌟 CRUCIAL : On indique à la bibliothèque où trouver les fichiers .aar de React Native
+repositories {
+    google()
+    mavenCentral()
+    maven {
+        // Recherche React Native dans les node_modules de l'application exemple parent
+        url "$projectDir/../example/node_modules/react-native/android"
+    }
+}
 
 android {
   namespace "com.wifiscannerg11"
 
-  compileSdkVersion getExtOrDefault("compileSdkVersion")
+  compileSdk getExtOrDefault("compileSdkVersion")
 
   defaultConfig {
-    minSdkVersion getExtOrDefault("minSdkVersion")
+    minSdk getExtOrDefault("minSdkVersion")
   }
 
   compileOptions {
@@ -47,5 +52,6 @@ android {
 }
 
 dependencies {
+  // Cette dépendance va maintenant être trouvée dans le dépôt configuré ci-dessus !
   implementation "com.facebook.react:react-android"
 }

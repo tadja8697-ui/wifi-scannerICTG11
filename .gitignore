@@ -84,3 +84,10 @@ android/generated
 
 # React Native Nitro Modules
 nitrogen/
+android/app/build/
+android/.cxx/
+ios/build/
+.DS_Store
+*.tgz
+example/android/app/build/
+example/android/.cxx/

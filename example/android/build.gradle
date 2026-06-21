@@ -1,21 +1,26 @@
 buildscript {
     ext {
-        buildToolsVersion = "36.0.0"
-        minSdkVersion = 24
+        buildToolsVersion = "35.0.0"          // 🔥 Mis à jour pour AGP 8.12.0
+        minSdkVersion = 24                  // 🔥 Fixe l'erreur de fusion des Manifests (minSdk 24 requis)
         compileSdkVersion = 36
-        targetSdkVersion = 36
-        ndkVersion = "27.1.12297006"
-        kotlinVersion = "2.1.20"
+        targetSdkVersion = 34
+        kotlinVersion = "2.0.21"             // 🔥 Fixe l'erreur d'incompatibilité Kotlin (v2.0.21+)
     }
     repositories {
-        google()
+        google()            
         mavenCentral()
+        mavenLocal()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle")
-        classpath("com.facebook.react:react-native-gradle-plugin")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+        classpath("com.android.tools.build:gradle:8.12.0")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
     }
 }
 
-apply plugin: "com.facebook.react.rootproject"
+allprojects {
+    repositories {
+        google()            
+        mavenCentral()
+        mavenLocal()
+    }
+}
